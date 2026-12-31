@@ -1,0 +1,26 @@
+{
+  "name": "canteen-efoodcard",
+  "version": "1.1.0",
+  "description": "食堂电子饭卡系统：线下现金充值 + 扫码进入账号密码登录 + H5 点餐余额支付",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "init-db": "node src/init-db.js",
+    "init-db:force": "node src/init-db.js --force",
+    "migrate": "node src/migrate.js",
+    "apply-config": "node src/apply-config.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.5.0",
+    "mysql2": "^3.15.3",
+    "qrcode": "^1.5.4"
+  }
+}

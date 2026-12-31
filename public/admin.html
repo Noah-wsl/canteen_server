@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>食堂管理后台 · 电子饭卡</title>
+  <link rel="stylesheet" href="/admin.css" />
+</head>
+<body>
+
+<!-- 固定账号密码登录 -->
+<section id="loginView" class="login-page">
+  <div class="login-box">
+    <div class="login-head">
+      <div class="logo">食</div>
+      <h1>食堂电子饭卡 · 管理后台</h1>
+      <p>前台充值 · 出餐管理 · 菜品与账务</p>
+    </div>
+    <label class="field"><span>后台账号</span><input id="username" placeholder="admin / frontdesk / kitchen" autocomplete="username" /></label>
+    <label class="field"><span>登录密码</span><input id="password" type="password" placeholder="请输入密码" autocomplete="current-password" /></label>
+    <div id="loginError" class="form-error hidden"></div>
+    <button id="loginBtn" class="btn-primary btn-block">登 录</button>
+    <div class="quick-accounts">
+      <div class="quick-title">演示固定账号（点击填入）</div>
+      <button class="quick-btn" data-u="admin" data-p="Admin@123">系统管理员 admin</button>
+      <button class="quick-btn" data-u="frontdesk" data-p="Front@123">前台 frontdesk</button>
+      <button class="quick-btn" data-u="kitchen" data-p="Kitchen@123">后厨 kitchen</button>
+    </div>
+    <div class="login-footer"><a href="/h5.html">← 前往用户点餐 H5</a></div>
+  </div>
+</section>
+
+<!-- 后台主界面 -->
+<section id="mainView" class="layout hidden">
+  <aside class="sidebar">
+    <div class="side-brand"><div class="side-logo">食</div><div><b>食堂管理后台</b><small>电子饭卡系统 v1.1</small></div></div>
+    <nav id="nav" class="nav"></nav>
+    <div class="side-foot"><span id="roleBadge" class="role-badge"></span><button id="logoutBtn" class="logout-btn">退出登录</button></div>
+  </aside>
+  <main class="content">
+    <header class="content-head">
+      <div><h2 id="pageTitle">首页</h2><div id="pageSub" class="page-sub"></div></div>
+      <div class="head-right"><span id="adminName"></span><button id="refreshBtn" class="btn-ghost">刷新</button></div>
+    </header>
+    <div id="statsRow" class="stats-row hidden"></div>
+    <div id="pageBody" class="page-body"></div>
+  </main>
+</section>
+
+<!-- 弹窗 -->
+<div id="modalMask" class="modal-mask hidden">
+  <div id="modal" class="modal">
+    <div class="modal-head"><b id="modalTitle"></b><button id="modalClose" class="modal-close">×</button></div>
+    <div id="modalBody" class="modal-body"></div>
+    <div id="modalFoot" class="modal-foot"></div>
+  </div>
+</div>
+<div id="toast" class="toast hidden"></div>
+
+<script src="/admin.js"></script>
+</body>
+</html>

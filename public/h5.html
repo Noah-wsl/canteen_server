@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>食堂点餐 · 电子饭卡</title>
+  <link rel="stylesheet" href="/h5.css" />
+</head>
+<body>
+<div class="phone">
+
+  <!-- 登录页：统一点餐码扫码进入，手机号 + 密码验证 -->
+  <section id="loginView" class="view login-view">
+    <div class="login-brand">
+      <div class="brand-icon">食</div>
+      <h1>食堂电子饭卡</h1>
+      <p>线下充值 · 扫码点餐 · 余额支付</p>
+    </div>
+    <div class="card login-card">
+      <div id="loginForm">
+        <label class="field">
+          <span>账号（手机号）</span>
+          <input id="loginPhone" type="tel" maxlength="11" placeholder="请输入手机号" autocomplete="username" />
+        </label>
+        <label class="field">
+          <span>登录密码</span>
+          <input id="loginPwd" type="password" placeholder="请输入密码" autocomplete="current-password" />
+        </label>
+        <div id="loginError" class="form-error hidden"></div>
+        <button id="loginBtn" class="btn-primary btn-block">登 录</button>
+      </div>
+      <div id="registerForm" class="hidden">
+        <label class="field">
+          <span>姓名</span>
+          <input id="regName" maxlength="50" placeholder="请输入真实姓名" />
+        </label>
+        <label class="field">
+          <span>手机号（登录账号）</span>
+          <input id="regPhone" type="tel" maxlength="11" placeholder="请输入 11 位手机号" />
+        </label>
+        <label class="field">
+          <span>设置密码（至少 6 位）</span>
+          <input id="regPwd" type="password" placeholder="请输入密码" autocomplete="new-password" />
+        </label>
+        <label class="field">
+          <span>确认密码</span>
+          <input id="regPwd2" type="password" placeholder="请再次输入密码" autocomplete="new-password" />
+        </label>
+        <label class="field">
+          <span>地址 / 房号（选填，下单时也可填写）</span>
+          <input id="regAddress" maxlength="200" placeholder="例如：3号楼 402" />
+        </label>
+        <div id="regError" class="form-error hidden"></div>
+        <button id="regBtn" class="btn-primary btn-block">注 册 并 登 录</button>
+      </div>
+      <div id="authSwitch" class="auth-switch">还没有账号？<a id="switchAuth" href="javascript:void(0)">立即注册</a></div>
+      <p class="login-note">注册后需到前台现金充值，方可点餐消费</p>
+    </div>
+  </section>
+
+  <!-- 点餐主页 -->
+  <section id="mainView" class="view hidden">
+    <header class="topbar">
+      <div class="topbar-row">
+        <div>
+          <div class="topbar-title">今日午餐</div>
+          <div id="userName" class="topbar-sub">欢迎光临</div>
+        </div>
+        <div class="topbar-actions">
+          <button id="btnOrders" class="icon-btn" title="我的订单">订单</button>
+          <button id="btnLogs" class="icon-btn" title="充值与消费明细">明细</button>
+          <button id="btnLogout" class="icon-btn ghost" title="退出">退出</button>
+        </div>
+      </div>
+      <div class="balance-card">
+        <div>
+          <div class="balance-label">账户余额（元）</div>
+          <div id="balanceText" class="balance-value">¥0.00</div>
+        </div>
+        <button id="btnRechargeTip" class="balance-link">前台充值 ›</button>
+      </div>
+      <div id="defaultAddressRow" class="default-address">
+        <span>默认地址：<b id="defaultAddressText">未设置</b></span>
+        <button id="btnEditAddress" class="balance-link">修改 ›</button>
+      </div>
+    </header>
+
+    <nav id="categoryTabs" class="tabs"></nav>
+
+    <main id="dishList" class="dish-list"></main>
+
+    <!-- 购物车浮层 -->
+    <div id="cartMask" class="mask hidden"></div>
+    <div id="cartSheet" class="cart-sheet hidden">
+      <div class="sheet-head">
+        <b>已选菜品</b>
+        <button id="btnClearCart" class="link-btn">清空</button>
+      </div>
+      <div id="cartItems" class="cart-items"></div>
+    </div>
+
+    <!-- 本次配送地址 -->
+    <div class="order-address-bar">
+      <span>地址 / 房号</span>
+      <input id="orderAddressInput" maxlength="200" placeholder="必填，例如：3号楼 402" />
+    </div>
+
+    <!-- 底部结算栏 -->
+    <footer class="checkout-bar">
+      <button id="btnCart" class="cart-btn">
+        <span class="cart-badge" id="cartCount">0</span>
+        <span>购物车</span>
+      </button>
+      <div class="checkout-info">
+        <div id="checkoutTotal" class="checkout-total">¥0.00</div>
+        <div id="checkoutHint" class="checkout-hint">未选择菜品</div>
+      </div>
+      <button id="btnSubmit" class="btn-submit" disabled>提交订单</button>
+    </footer>
+  </section>
+
+  <!-- 订单列表 / 详情 / 流水 浮层 -->
+  <section id="panelView" class="view panel-view hidden">
+    <header class="panel-head">
+      <button id="btnBack" class="back-btn">‹ 返回</button>
+      <b id="panelTitle">我的订单</b>
+      <span></span>
+    </header>
+    <div id="panelBody" class="panel-body"></div>
+  </section>
+
+  <!-- 默认地址编辑弹窗 -->
+  <div id="addrMask" class="mask hidden"></div>
+  <div id="addrModal" class="addr-modal hidden">
+    <div class="sheet-head"><b>设置默认地址 / 房号</b><button id="addrClose" class="link-btn">关闭</button></div>
+    <label class="field" style="margin-top:12px">
+      <span>默认地址（下单时自动带出，可当次修改）</span>
+      <input id="addrInput" maxlength="200" placeholder="例如：3号楼 402" />
+    </label>
+    <button id="addrSave" class="btn-primary btn-block">保存默认地址</button>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+</div>
+<script src="/h5.js"></script>
+</body>
+</html>
