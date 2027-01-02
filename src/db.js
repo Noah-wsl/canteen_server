@@ -25,9 +25,8 @@ async function init() {
     if (!rows.length) throw new Error('MySQL 连接失败');
     console.log(`[db] MySQL 已连接：${config.mysql.host}:${config.mysql.port}/${config.mysql.database}`);
   } else if (config.dbDriver === 'sqlite') {
-    const { DatabaseSync } = require('node:sqlite');
     fs.mkdirSync(path.dirname(config.sqliteFile), { recursive: true });
-    sqlite = new DatabaseSync(config.sqliteFile);
+    sqlite = openSqlite(config.sqliteFile);
     sqlite.exec('PRAGMA foreign_keys = ON;');
     sqlite.exec('PRAGMA journal_mode = WAL;');
     console.log(`[db] SQLite 演示模式：${config.sqliteFile}`);
@@ -133,6 +132,25 @@ async function rawQuery(sql, params = []) {
 async function close() {
   if (mysqlPool) await mysqlPool.end();
   if (sqlite) sqlite.close();
+}
+
+/**
+ * Node >= 22.5 使用内置 node:sqlite；Node 16.2 等旧版回退到 better-sqlite3。
+ * 两者均提供同步的 exec / prepare(sql).all(...params) / run(...params) / close 接口。
+ */
+function openSqlite(file) {
+  let Database;
+  try {
+    ({ DatabaseSync: Database } = require('node:sqlite'));
+  } catch (err) {
+    if (!['MODULE_NOT_FOUND', 'ERR_UNKNOWN_BUILTIN_MODULE'].includes(err.code)) throw err;
+    try {
+      Database = require('better-sqlite3');
+    } catch (_) {
+      throw new Error('SQLite 演示模式在 Node < 22.5 下需要 better-sqlite3，请先执行 npm install，或改用 DB_DRIVER=mysql');
+    }
+  }
+  return new Database(file);
 }
 
 module.exports = { init, query, execute, transaction, lockUser, execScript, rawQuery, close };

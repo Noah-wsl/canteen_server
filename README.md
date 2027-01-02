@@ -4,7 +4,7 @@
 
 ## 技术栈
 
-Node.js 22+ / Express / MySQL 8（mysql2）/ bcryptjs / JWT / 原生 HTML+CSS+JS（H5 与管理后台，无构建步骤）。
+Node.js 16.2+ / Express / MySQL 8（mysql2）/ bcryptjs / JWT / 原生 HTML+CSS+JS（H5 与管理后台，无构建步骤）。SQLite 演示模式在 Node 22.5+ 使用内置 `node:sqlite`，在 Node 16.2 等旧版自动回退到可选依赖 `better-sqlite3@8.7.0`（提供 Node 16 预编译包）。
 MySQL 连接地址通过 `.env` 预留；内置 SQLite 演示模式，方便在 MySQL 安装前直接验收。
 
 ## 快速开始（SQLite 演示模式，零配置）
